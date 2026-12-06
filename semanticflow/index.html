@@ -1,314 +1,265 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
-  <meta property="og:url" content="URL OF THE WEBSITE"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-
   <title>Toward Semantically-Consistent Tuning-Free Customization for Rectified Flow Transformers</title>
-  <link rel="icon" type="image/x-icon" href="static/images/WIS.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-  rel="stylesheet">
+  <meta name="description" content="SemanticFlow introduces explicit semantic control for semantically-consistent tuning-free customization with rectified flow transformers, jointly improving concept fidelity and prompt alignment. NeurIPS 2026.">
+  <meta name="keywords" content="SemanticFlow, customized generation, tuning-free customization, subject-driven generation, rectified flow, diffusion transformer, text-to-image, NeurIPS 2026">
+  <meta name="author" content="Jian Jin, Kai Zhang, Zhenyong Fu, Jian Yang">
 
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SemanticFlow: Toward Semantically-Consistent Tuning-Free Customization for Rectified Flow Transformers">
+  <meta property="og:description" content="Explicit semantic control for semantically-consistent tuning-free customization. NeurIPS 2026.">
+  <meta property="og:url" content="https://jinjianrick.github.io/project_page/semanticflow/">
+  <meta property="og:image" content="https://jinjianrick.github.io/project_page/semanticflow/pics/teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SemanticFlow (NeurIPS 2026)">
+  <meta name="twitter:description" content="Explicit semantic control for semantically-consistent tuning-free customization with rectified flow transformers.">
+  <meta name="twitter:image" content="https://jinjianrick.github.io/project_page/semanticflow/pics/teaser.png">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@600&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="static/css/site.css">
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
-
-  <script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    }
-  };
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
+  <!-- Header -->
+  <header class="masthead">
+    <div class="container">
+      <div class="venue">NeurIPS 2026</div>
+      <h1 class="paper-title">Toward Semantically-Consistent Tuning-Free Customization for Rectified Flow Transformers</h1>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">Toward Semantically-Consistent Tuning-Free Customization for Rectified Flow Transformers</h1>
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">Jian Jin, Kai Zhang, Zhenyong Fu, Jian Yang</span>
-                </div>
+      <div class="authors">
+        <span class="author">Jian Jin<sup>1</sup></span>
+        <span class="author">Kai Zhang<sup>2</sup></span>
+        <span class="author">Zhenyong Fu<sup>1&dagger;</sup></span>
+        <span class="author">Jian Yang<sup>1,2&dagger;</sup></span>
+      </div>
+      <div class="affiliations">
+        <span class="aff"><sup>1</sup>PCA Lab, Nanjing University of Science and Technology</span>
+        <span class="aff"><sup>2</sup>PCA Lab, Nanjing University</span>
+      </div>
+      <p class="note"><sup>&dagger;</sup>Corresponding authors</p>
 
-
-                  <div class="is-size-6 publication-authors">
-                    <span class="author-block"> </span>
-                  </div>
-
-                  <div class="is-size-3 publication-authors">
-                    <span class="author-block">NeurIPS 2026</span>
-
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- Arxiv PDF link -->
-                      <span class="link-block">
-                        <a href='./unicanvas_ijcv.pdf' target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-            </div>
-          </div>
-        </div>
+      <div class="links">
+        <a class="btn" href="./SemanticFlow_NeurIPS_2026.pdf" target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i>
+          <span>Paper</span>
+        </a>
+        <span class="btn is-pending" aria-disabled="true" title="Code will be released soon">
+          <i class="fab fa-github"></i>
+          <span>Code</span>
+          <span class="tag">(release soon)</span>
+        </span>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-  
-<!-- Teaser Section with Image and Title -->
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <!-- Insert Image -->
-      <img src="pics/teaser.png" alt="Teaser Image" width="1200px">
-      <!-- Insert Title -->
-      <h2 class="subtitle has-text-left" style="font-size: 13px;">
-        Semantically-consistent customization requires the generated images to exhibit both visual consistency to the key identifying features of the subject references and textual consistency to the prompt.
-        SemanticFlow significantly enhances visual and textual consistency through explicit semantic control, achieving semantic consistency in tuning-free customization.
-      </h2>
+  <!-- Teaser -->
+  <section class="teaser">
+    <div class="container">
+      <figure class="figure">
+        <img class="zoomable" src="pics/teaser.png" width="2341" height="835"
+             alt="Customized generations by SemanticFlow compared with baseline outputs">
+        <figcaption>
+          Semantically-consistent customization requires the generated images to exhibit both visual consistency to the key identifying features of the subject references and textual consistency to the prompt.
+          <span class="sf">SemanticFlow</span> significantly enhances visual and textual consistency through explicit semantic control, achieving semantic consistency in tuning-free customization.
+        </figcaption>
+      </figure>
     </div>
-  </div> 
-</section>
-<!-- End teaser section with image and title -->
-
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Tuning-free customized generation has gained popularity for its efficiency, particularly with the rise of rectified flow transformers. 
-            However, it often suffers from semantic inconsistency, degrading both concept fidelity and prompt alignment.
-            We attribute this failure to their tendency for inference-time superficial feature fusion, which is intrinsic to the tuning-free paradigm.
-            In this paper, we propose SemanticFlow for semantically consistent tuning-free customization, introducing explicit semantic control to jointly enhance concept fidelity and prompt alignment.
-            SemanticFlow operates through a cohesive "perceive-and-manipulate" mechanism for aligned fusion of visual and textual features at the early denoising stage.
-            Specifically, we first devise lightweight semantic token streams as run-time probes to accurately perceive the spatial responses of the target semantics.
-            We then formulate semantic manipulation as an energy-guided rectification of these semantic responses within the rectified flow framework, steering the generation process toward the desired outcome.
-            Experiments demonstrate that SemanticFlow jointly enhances concept fidelity and prompt alignment in previously challenging scenarios, effectively enabling semantically-consistent customization.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-<!-- Paper poster -->
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-">
-          <h2 class="title is-3">Method</h2>
-          <div class="content has-text-justified">
-        
-      <table width="800" border="0">
-        <tbody>
-          <tr>
-            <td colspan="3">
-              <p>
-                
-              </p>
-            </td>
-          </tr>
-            <td colspan="3" style="text-align: center;">
-              <img src="pics/method.png" alt="" width="1200" />
-            <h2 class="subtitle has-text-left" style="font-size: 13px;">
-              <p>
-              An overview of SemanticFlow.
-              The core idea of SemanticFlow is to perform spatially aware semantic manipulation for semantically-consistent customization.
-              The target semantic is specified by its textual description.
-              Lightweight semantic token streams are introduced as run-time probes to accurately capture the spatial distribution of target semantics. 
-              Semantic manipulation is then formulated as an energy-guided rectification of these responses within the rectified flow framework, enabling versatile enhancement.
-              </p>
-            </td>
-          </tr>
-
-        </tbody>
-      </table>
-      
-      </div>
-      </div>
   </section>
-<!--End paper poster -->
-        
-<section class="hero is-light">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column">
-          <h2 class="title is-3">Comparisons</h2>
-          <div class="content has-text-justified">
-            <td colspan="3">
-              <p style="margin-top: -12px;">
-              </p>
-            </td>
-  <!-- </td> -->
-          <tr>
-            <td colspan="3" style="text-align: center; padding-bottom: 30px;">
-              <img src="pics/res1.png" alt="" width="1000" />
-              <h2 class="subtitle has-text-center" style="font-size: 15px; text-align: center;">
-                Single-concept qualitative comparison.
-                 We compare SemnticFlow with competitive baselines. 
-                 Baselines struggle to generate images that are both faithful to the concept and consistent with the prompt.
-                 In contrast, our method faithfully generates all the desired content specified in the prompt while preserving the key identifying features of the customized concepts.
-              </h2>
-            </td>
-          </tr>
-          
-          <tr>
-            <td colspan="3" style="text-align: center; padding-bottom: 30px;">
-              <!-- Ensure image is centered with display block and margin auto -->
-              <img src="pics/res2.png" alt="" width="1000" style="display: block; margin: 0 auto;" />
-              <!-- Ensure title is centered -->
-              <h2 class="subtitle has-text-center" style="font-size: 15px; text-align: center;">
-                 Multi-concept qualitative comparison.
-                 Our method enables multi-concept enhancements such as proper attribute binding and fidelity improvement, generating semantically-consistent images that demonstrate both high concept fidelity and prompt adherence.
-              </h2>
-            </td>
-          </tr>
-            
 
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@inproceedings{jin2026toward,
-      title={Toward semantically-consistent tuning-free customization for rectified flow transformers},
-      author={Jin, Jian and Zhang, Kai and Fu, Zhenyong and Yang, Jian},
-      booktitle=NeurIPS,
-      year={2026}
-    }</code></pre>
-    </div>
-</section>
-<!--End BibTex citation -->
-
-<section class="hero is-small">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column custom-width">
-          <!-- <h2 class="title is-3"></h2> -->
-          <div class="content has-text-justified">
-  <p>
-    <a name="ref-ebsynth" id="ref-ebsynth"></a>
-    <!-- [6] Gwanghyun Kim, Taesung Kwon, and Jong Chul Ye. Diffusionclip: Text-guided diffusion models for robust image manipulation. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022. -->
-  </p>
-  </div>
-        </div>
+  <!-- Abstract -->
+  <section class="section alt" id="abstract">
+    <div class="container">
+      <h2 class="section-title">Abstract</h2>
+      <div class="prose measure">
+        <p>
+          Tuning-free customized generation has gained popularity for its efficiency, particularly with the rise of rectified flow transformers.
+          However, it often suffers from semantic inconsistency, degrading both concept fidelity and prompt alignment.
+          We attribute this failure to their tendency for inference-time superficial feature fusion, which is intrinsic to the tuning-free paradigm.
+          In this paper, we propose <span class="sf">SemanticFlow</span> for semantically consistent tuning-free customization, introducing explicit semantic control to jointly enhance concept fidelity and prompt alignment.
+          <span class="sf">SemanticFlow</span> operates through a cohesive &ldquo;perceive-and-manipulate&rdquo; mechanism for aligned fusion of visual and textual features at the early denoising stage.
+          Specifically, we first devise lightweight semantic token streams as run-time probes to accurately perceive the spatial responses of the target semantics.
+          We then formulate semantic manipulation as an energy-guided rectification of these semantic responses within the rectified flow framework, steering the generation process toward the desired outcome.
+          Experiments demonstrate that <span class="sf">SemanticFlow</span> jointly enhances concept fidelity and prompt alignment in previously challenging scenarios, effectively enabling semantically-consistent customization.
+        </p>
       </div>
-    </div>  
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section" id="method">
+    <div class="container">
+      <h2 class="section-title">Method</h2>
+      <figure class="figure method">
+        <img class="zoomable" src="pics/method.png" width="1762" height="806" loading="lazy"
+             alt="Overview of the SemanticFlow framework">
+        <figcaption>
+          <strong>Overview of <span class="sf">SemanticFlow</span>.</strong>
+          The core idea of <span class="sf">SemanticFlow</span> is to perform spatially aware semantic manipulation for semantically-consistent customization.
+          The target semantic is specified by its textual description.
+          Lightweight semantic token streams are introduced as run-time probes to accurately capture the spatial distribution of target semantics.
+          Semantic manipulation is then formulated as an energy-guided rectification of these responses within the rectified flow framework, enabling versatile enhancement.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="section alt" id="results">
+    <div class="container">
+      <h2 class="section-title">Comparisons</h2>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Qualitative Comparison</h3>
+
+        <figure class="figure">
+          <img class="zoomable" src="pics/res1.png" width="2500" height="1085" loading="lazy"
+               alt="Single-concept qualitative comparison with baseline methods">
+          <figcaption>
+            <strong>Single-concept qualitative comparison.</strong>
+            We compare <span class="sf">SemanticFlow</span> with competitive baselines.
+            Baselines struggle to generate images that are both faithful to the concept and consistent with the prompt.
+            In contrast, our method faithfully generates all the desired content specified in the prompt while preserving the key identifying features of the customized concepts.
+          </figcaption>
+        </figure>
+
+        <figure class="figure">
+          <img class="zoomable" src="pics/res2.png" width="2379" height="1070" loading="lazy"
+               alt="Multi-concept qualitative comparison with baseline methods">
+          <figcaption>
+            <strong>Multi-concept qualitative comparison.</strong>
+            Our method enables multi-concept enhancements such as proper attribute binding and fidelity improvement, generating semantically-consistent images that demonstrate both high concept fidelity and prompt adherence.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="subsection">
+        <h3 class="subsection-title">Quantitative Comparison</h3>
+
+        <div class="panels">
+          <figure class="panel">
+            <div class="panel-card">
+              <img class="zoomable" src="pics/quant_single.svg" width="505" height="292" loading="lazy"
+                   alt="Text alignment versus concept alignment for single-concept customization">
+            </div>
+            <figcaption>
+              <span class="label">(a) Single-concept quantitative comparison.</span>
+              <span class="sf">SemanticFlow</span> shows superior performance among all methods in consideration of the fidelity&ndash;editability trade-off.
+            </figcaption>
+          </figure>
+
+          <figure class="panel">
+            <div class="panel-card">
+              <img class="zoomable" src="pics/quant_multi.svg" width="505" height="289" loading="lazy"
+                   alt="Text alignment versus concept alignment for multi-concept customization">
+            </div>
+            <figcaption>
+              <span class="label">(b) Multi-concept quantitative comparison.</span>
+              <span class="sf">SemanticFlow</span> outperforms competing methods considering the fidelity&ndash;editability trade-off.
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="panels-note">
+          Across both settings, <span class="sf">SemanticFlow</span> achieves a more favorable trade-off between concept fidelity and text alignment than competing methods, whereas baselines tend to either lose subject identity (e.g., XVerse) or drift from the prompt (e.g., MS-Diffusion).
+          Text alignment is measured by <span class="sym">S<span class="supsub"><sup>T</sup><sub>CLIP</sub></span></span>,
+          concept alignment by &frac12;(<span class="sym">S<span class="supsub"><sup>I</sup><sub>CLIP</sub></span></span> + <span class="sym">S<span class="supsub"><sup>&nbsp;</sup><sub>DINO</sub></span></span>); higher is better on both axes.
+          Each point is the mean over all evaluation generations of a method, and error bars show the standard error of the mean across concepts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="bibtex">
+    <div class="container">
+      <h2 class="section-title">BibTeX</h2>
+      <div class="bibtex">
+        <button class="copy-btn" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre><code>@inproceedings{jin2026toward,
+  title     = {Toward Semantically-Consistent Tuning-Free Customization for Rectified Flow Transformers},
+  author    = {Jin, Jian and Zhang, Kai and Fu, Zhenyong and Yang, Jian},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
-            You are free to borrow the of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
+    <div class="container">
+      This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>.
+      You are free to borrow the source code of this website; we just ask that you link back to this page in the footer.<br>
+      This website is licensed under a <a rel="license noopener" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
     </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <img alt="">
   </div>
-</footer>
 
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+  <script>
+    (function () {
+      // Click a figure to view it enlarged; click anywhere or press Esc to close.
+      var box = document.getElementById('lightbox');
+      var boxImg = box.querySelector('img');
 
-    <!-- End of Statcounter Code -->
-    <script>
-      window.addEventListener('DOMContentLoaded', (event) => {
-        const videoWrappers = document.querySelectorAll('.video-wrapper');
-      
-        videoWrappers.forEach(wrapper => {
-          const defaultVideo = wrapper.querySelector('.default-video');
-          const aspectRatio = defaultVideo.videoWidth / defaultVideo.videoHeight;
-          const height = wrapper.offsetWidth / aspectRatio;
-      
-          wrapper.style.height = `${height}px`;
-      
-          wrapper.addEventListener('mouseenter', () => {
-            defaultVideo.pause();
-            hoverVideo.play();
-          });
-      
-          wrapper.addEventListener('mouseleave', () => {
-            defaultVideo.play();
-            hoverVideo.pause();
-          });
+      function close() {
+        box.classList.remove('open');
+        boxImg.removeAttribute('src');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('img.zoomable').forEach(function (img) {
+        img.addEventListener('click', function () {
+          boxImg.src = img.currentSrc || img.src;
+          boxImg.alt = img.alt;
+          box.classList.add('open');
+          document.body.style.overflow = 'hidden';
         });
-      }); 
-      $(document).ready(function() {
-        var carouselItems = $('.carousel .item');
-        var numItems = carouselItems.length;
-        var numVideos = 5;
-        var currentIndex = 0;
-    
-        $('.carousel').on('click', function() {
-          currentIndex++;
-          if (currentIndex + numVideos <= numItems) {
-            carouselItems.removeClass('active');
-            carouselItems.slice(currentIndex, currentIndex + numVideos).addClass('active');
-          } else {
-            currentIndex = 0;
-            carouselItems.removeClass('active');
-            carouselItems.slice(currentIndex, currentIndex + numVideos).addClass('active');
-          }
-        });
-    
-        carouselItems.slice(currentIndex, currentIndex + numVideos).addClass('active');
       });
-    </script>
-  </body>
-  </html>
+
+      box.addEventListener('click', close);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && box.classList.contains('open')) close();
+      });
+
+      // Copy BibTeX
+      var copyBtn = document.querySelector('.copy-btn');
+      var code = document.querySelector('.bibtex code');
+
+      function done() {
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1600);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        var text = code.textContent;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
